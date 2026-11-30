@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
   component: Landing,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,

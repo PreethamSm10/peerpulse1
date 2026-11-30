@@ -17,7 +17,7 @@ export const Route = createFileRoute("/recognition")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: Recognition,

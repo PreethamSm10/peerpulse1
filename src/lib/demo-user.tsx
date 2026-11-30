@@ -18,6 +18,6 @@ export function useDemoUser() {
 
 export function useMe() {
   const { userId } = useDemoUser();
-  const { data } = useSuspenseQuery(pulseQuery);
+  const { data } = useSuspenseQuery(pulseQuery(userId));
   return { me: data.users.find((u) => u.id === userId) ?? null, snap: data };
 }

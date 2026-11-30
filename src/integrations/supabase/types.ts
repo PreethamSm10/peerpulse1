@@ -440,6 +440,7 @@ export type Database = {
         Args: { p_actor: string; p_public: boolean }
         Returns: undefined
       }
+      pp_snapshot: { Args: { p_actor: string }; Returns: Json }
       pp_update_volunteer: {
         Args: { p_actor: string; p_availability: string; p_interests: string[] }
         Returns: undefined

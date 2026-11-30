@@ -32,7 +32,7 @@ use the editor.
 ## PeerPulse
 - Rebuilt from HeroPulse as PeerPulse (campus assistance); keeps the HeroPulse dark palette, Space Grotesk/Inter and 20px card radius by user request, not the brief's light colors.
 - No real sign-in: a demo identity is chosen in memory (src/lib/demo-user.tsx) so judges can switch roles; reload returns to the landing choice.
-- Data lives in public.pp_* tables, readable by anyone; every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Demo-only trust of p_actor is documented in README.
+- Data lives in public.pp_* tables, read only through the pp_snapshot RPC (filtered per demo actor, no direct table SELECT); every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Demo-only trust of p_actor is documented in README.
 - One snapshot query (pulseQuery in src/lib/pulse-data.ts) polled every 3s feeds all pages; mutations invalidate ["pulse"]. Fine at demo scale.
 - Pure rules in src/lib/pulse-logic.ts, tested in src/test/pulse-logic.test.ts; UI pieces in src/components/pulse/.
 - Legacy public.profiles / join_mission from HeroPulse are unused and left in place.

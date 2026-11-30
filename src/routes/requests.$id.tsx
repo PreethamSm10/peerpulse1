@@ -28,7 +28,7 @@ export const Route = createFileRoute("/requests/$id")({
     ],
   }),
   loader: async ({ context, params }) => {
-    const snap = await context.queryClient.ensureQueryData(pulseQuery);
+    const snap = await context.queryClient.fetchQuery(pulseQuery());
     if (!snap.requests.some((r) => r.id === params.id)) throw notFound();
   },
   errorComponent: RouteError,
