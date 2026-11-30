@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "../integrations/supabase/client";
-import { HeroProvider } from "../lib/hero-store";
+import { DemoUserProvider } from "../lib/demo-user";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -84,11 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HeroPulse" },
-      { name: "description", content: "Complete community missions, earn points and climb the hero leaderboard." },
+      { title: "PeerPulse" },
+      { name: "description", content: "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "HeroPulse" },
-      { property: "og:description", content: "Complete community missions, earn points and climb the hero leaderboard." },
+      { property: "og:title", content: "PeerPulse" },
+      { property: "og:description", content: "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -143,10 +143,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <HeroProvider>
+      <DemoUserProvider>
         <Outlet />
         <Toaster position="top-center" theme="dark" />
-      </HeroProvider>
+      </DemoUserProvider>
     </QueryClientProvider>
   );
 }

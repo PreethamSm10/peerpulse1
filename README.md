@@ -27,3 +27,11 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Demo data and limitations
+
+- **Demo identities.** Every person, request and statistic is demo data. "Demo Student", "Demo Volunteer A/B/C" and "Demo Coordinator" are not verified users.
+- **No real authentication.** Roles are picked on the landing page and switched from the header. The database checks each action's rules, but trusts the chosen demo identity.
+- **No official affiliation.** PeerPulse is a hackathon prototype and is not affiliated with any college.
+- **Sample emergency numbers.** The campus contacts shown on critical requests are placeholders labelled "demo". PeerPulse is not an emergency service.
+- **For a real campus pilot** you would need institutional login, approved and vetted volunteers, emergency contacts approved by the campus, and a data retention policy.

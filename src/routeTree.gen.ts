@@ -10,106 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as SplashRouteImport } from './routes/splash'
-import { Route as AuthenticatedCommunityRouteImport } from './routes/_authenticated/community'
-import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
-import { Route as AuthenticatedRanksRouteImport } from './routes/_authenticated/ranks'
-import { Route as AuthenticatedRewardsRouteImport } from './routes/_authenticated/rewards'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FeedRouteImport } from './routes/feed'
+import { Route as MyRouteImport } from './routes/my'
+import { Route as RecognitionRouteImport } from './routes/recognition'
+import { Route as VolunteerRouteImport } from './routes/volunteer'
+import { Route as RequestNewRouteImport } from './routes/request.new'
+import { Route as RequestsIdRouteImport } from './routes/requests.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const FeedRoute = FeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SplashRoute = SplashRouteImport.update({
-  id: '/splash',
-  path: '/splash',
+const MyRoute = MyRouteImport.update({
+  id: '/my',
+  path: '/my',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedCommunityRoute = AuthenticatedCommunityRouteImport.update({
-  id: '/community',
-  path: '/community',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const RecognitionRoute = RecognitionRouteImport.update({
+  id: '/recognition',
+  path: '/recognition',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const VolunteerRoute = VolunteerRouteImport.update({
+  id: '/volunteer',
+  path: '/volunteer',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRanksRoute = AuthenticatedRanksRouteImport.update({
-  id: '/ranks',
-  path: '/ranks',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const RequestNewRoute = RequestNewRouteImport.update({
+  id: '/request/new',
+  path: '/request/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRewardsRoute = AuthenticatedRewardsRouteImport.update({
-  id: '/rewards',
-  path: '/rewards',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const RequestsIdRoute = RequestsIdRouteImport.update({
+  id: '/requests/$id',
+  path: '/requests/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/splash': typeof SplashRoute
-  '/community': typeof AuthenticatedCommunityRoute
-  '/home': typeof AuthenticatedHomeRoute
-  '/ranks': typeof AuthenticatedRanksRoute
-  '/rewards': typeof AuthenticatedRewardsRoute
+  '/admin': typeof AdminRoute
+  '/feed': typeof FeedRoute
+  '/my': typeof MyRoute
+  '/recognition': typeof RecognitionRoute
+  '/volunteer': typeof VolunteerRoute
+  '/request/new': typeof RequestNewRoute
+  '/requests/$id': typeof RequestsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/splash': typeof SplashRoute
-  '/community': typeof AuthenticatedCommunityRoute
-  '/home': typeof AuthenticatedHomeRoute
-  '/ranks': typeof AuthenticatedRanksRoute
-  '/rewards': typeof AuthenticatedRewardsRoute
+  '/admin': typeof AdminRoute
+  '/feed': typeof FeedRoute
+  '/my': typeof MyRoute
+  '/recognition': typeof RecognitionRoute
+  '/volunteer': typeof VolunteerRoute
+  '/request/new': typeof RequestNewRoute
+  '/requests/$id': typeof RequestsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/splash': typeof SplashRoute
-  '/_authenticated/community': typeof AuthenticatedCommunityRoute
-  '/_authenticated/home': typeof AuthenticatedHomeRoute
-  '/_authenticated/ranks': typeof AuthenticatedRanksRoute
-  '/_authenticated/rewards': typeof AuthenticatedRewardsRoute
+  '/admin': typeof AdminRoute
+  '/feed': typeof FeedRoute
+  '/my': typeof MyRoute
+  '/recognition': typeof RecognitionRoute
+  '/volunteer': typeof VolunteerRoute
+  '/request/new': typeof RequestNewRoute
+  '/requests/$id': typeof RequestsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/splash' | '/community' | '/home' | '/ranks' | '/rewards'
+    | '/'
+    | '/admin'
+    | '/feed'
+    | '/my'
+    | '/recognition'
+    | '/volunteer'
+    | '/request/new'
+    | '/requests/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/splash' | '/community' | '/home' | '/ranks' | '/rewards'
+  to:
+    | '/'
+    | '/admin'
+    | '/feed'
+    | '/my'
+    | '/recognition'
+    | '/volunteer'
+    | '/request/new'
+    | '/requests/$id'
   id:
     | '__root__'
     | '/'
-    | '/_authenticated'
-    | '/auth'
-    | '/splash'
-    | '/_authenticated/community'
-    | '/_authenticated/home'
-    | '/_authenticated/ranks'
-    | '/_authenticated/rewards'
+    | '/admin'
+    | '/feed'
+    | '/my'
+    | '/recognition'
+    | '/volunteer'
+    | '/request/new'
+    | '/requests/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  SplashRoute: typeof SplashRoute
+  AdminRoute: typeof AdminRoute
+  FeedRoute: typeof FeedRoute
+  MyRoute: typeof MyRoute
+  RecognitionRoute: typeof RecognitionRoute
+  VolunteerRoute: typeof VolunteerRoute
+  RequestNewRoute: typeof RequestNewRoute
+  RequestsIdRoute: typeof RequestsIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -121,80 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/feed': {
+      id: '/feed'
+      path: '/feed'
+      fullPath: '/feed'
+      preLoaderRoute: typeof FeedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/splash': {
-      id: '/splash'
-      path: '/splash'
-      fullPath: '/splash'
-      preLoaderRoute: typeof SplashRouteImport
+    '/my': {
+      id: '/my'
+      path: '/my'
+      fullPath: '/my'
+      preLoaderRoute: typeof MyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/community': {
-      id: '/_authenticated/community'
-      path: '/community'
-      fullPath: '/community'
-      preLoaderRoute: typeof AuthenticatedCommunityRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/recognition': {
+      id: '/recognition'
+      path: '/recognition'
+      fullPath: '/recognition'
+      preLoaderRoute: typeof RecognitionRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/home': {
-      id: '/_authenticated/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof AuthenticatedHomeRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/volunteer': {
+      id: '/volunteer'
+      path: '/volunteer'
+      fullPath: '/volunteer'
+      preLoaderRoute: typeof VolunteerRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/ranks': {
-      id: '/_authenticated/ranks'
-      path: '/ranks'
-      fullPath: '/ranks'
-      preLoaderRoute: typeof AuthenticatedRanksRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/request/new': {
+      id: '/request/new'
+      path: '/request/new'
+      fullPath: '/request/new'
+      preLoaderRoute: typeof RequestNewRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/rewards': {
-      id: '/_authenticated/rewards'
-      path: '/rewards'
-      fullPath: '/rewards'
-      preLoaderRoute: typeof AuthenticatedRewardsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/requests/$id': {
+      id: '/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/requests/$id'
+      preLoaderRoute: typeof RequestsIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedCommunityRoute: typeof AuthenticatedCommunityRoute
-  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
-  AuthenticatedRanksRoute: typeof AuthenticatedRanksRoute
-  AuthenticatedRewardsRoute: typeof AuthenticatedRewardsRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedCommunityRoute: AuthenticatedCommunityRoute,
-  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
-  AuthenticatedRanksRoute: AuthenticatedRanksRoute,
-  AuthenticatedRewardsRoute: AuthenticatedRewardsRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
-  SplashRoute: SplashRoute,
+  AdminRoute: AdminRoute,
+  FeedRoute: FeedRoute,
+  MyRoute: MyRoute,
+  RecognitionRoute: RecognitionRoute,
+  VolunteerRoute: VolunteerRoute,
+  RequestNewRoute: RequestNewRoute,
+  RequestsIdRoute: RequestsIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

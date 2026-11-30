@@ -14,6 +14,310 @@ export type Database = {
   }
   public: {
     Tables: {
+      pp_claims: {
+        Row: {
+          claimed_at: string
+          id: string
+          request_id: string
+          volunteer_id: string
+        }
+        Insert: {
+          claimed_at?: string
+          id?: string
+          request_id: string
+          volunteer_id: string
+        }
+        Update: {
+          claimed_at?: string
+          id?: string
+          request_id?: string
+          volunteer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_claims_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: true
+            referencedRelation: "pp_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pp_claims_volunteer_id_fkey"
+            columns: ["volunteer_id"]
+            isOneToOne: false
+            referencedRelation: "pp_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_events: {
+        Row: {
+          actor_id: string | null
+          at: string
+          id: string
+          label: string
+          request_id: string
+        }
+        Insert: {
+          actor_id?: string | null
+          at?: string
+          id?: string
+          label: string
+          request_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          at?: string
+          id?: string
+          label?: string
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_events_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pp_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_messages: {
+        Row: {
+          id: string
+          request_id: string
+          sender_id: string
+          sent_at: string
+          text: string
+        }
+        Insert: {
+          id?: string
+          request_id: string
+          sender_id: string
+          sent_at?: string
+          text: string
+        }
+        Update: {
+          id?: string
+          request_id?: string
+          sender_id?: string
+          sent_at?: string
+          text?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_messages_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pp_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pp_messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "pp_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_notifications: {
+        Row: {
+          created_at: string
+          id: string
+          is_read: boolean
+          message: string
+          request_id: string | null
+          type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          message: string
+          request_id?: string | null
+          type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          request_id?: string | null
+          type?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_notifications_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pp_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pp_notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "pp_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_reports: {
+        Row: {
+          created_at: string
+          id: string
+          reason: string
+          reporter_id: string
+          request_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reason: string
+          reporter_id: string
+          request_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reason?: string
+          reporter_id?: string
+          request_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "pp_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pp_reports_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "pp_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_requests: {
+        Row: {
+          block: string
+          category: string
+          completed_at: string | null
+          confirmed_at: string | null
+          confirmed_by_requester: boolean
+          created_at: string
+          deadline: string | null
+          department: string
+          description: string
+          id: string
+          number: number
+          priority: string
+          requester_id: string
+          status: string
+        }
+        Insert: {
+          block: string
+          category: string
+          completed_at?: string | null
+          confirmed_at?: string | null
+          confirmed_by_requester?: boolean
+          created_at?: string
+          deadline?: string | null
+          department: string
+          description: string
+          id?: string
+          number?: never
+          priority: string
+          requester_id: string
+          status?: string
+        }
+        Update: {
+          block?: string
+          category?: string
+          completed_at?: string | null
+          confirmed_at?: string | null
+          confirmed_by_requester?: boolean
+          created_at?: string
+          deadline?: string | null
+          department?: string
+          description?: string
+          id?: string
+          number?: never
+          priority?: string
+          requester_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pp_requests_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "pp_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pp_settings: {
+        Row: {
+          id: number
+          public_leaderboard: boolean
+        }
+        Insert: {
+          id: number
+          public_leaderboard?: boolean
+        }
+        Update: {
+          id?: number
+          public_leaderboard?: boolean
+        }
+        Relationships: []
+      }
+      pp_users: {
+        Row: {
+          approved: boolean
+          availability: string
+          block: string | null
+          department: string
+          id: string
+          identity_status: string
+          interests: string[]
+          name: string
+          role: string
+        }
+        Insert: {
+          approved?: boolean
+          availability?: string
+          block?: string | null
+          department: string
+          id: string
+          identity_status?: string
+          interests?: string[]
+          name: string
+          role: string
+        }
+        Update: {
+          approved?: boolean
+          availability?: string
+          block?: string | null
+          department?: string
+          id?: string
+          identity_status?: string
+          interests?: string[]
+          name?: string
+          role?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_initials: string
@@ -78,6 +382,67 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      pp_act: {
+        Args: { p_action: string; p_actor: string; p_request: string }
+        Returns: undefined
+      }
+      pp_claim: {
+        Args: { p_actor: string; p_request: string }
+        Returns: undefined
+      }
+      pp_create_request: {
+        Args: {
+          p_ack: boolean
+          p_actor: string
+          p_block: string
+          p_category: string
+          p_deadline: string
+          p_description: string
+          p_priority: string
+        }
+        Returns: string
+      }
+      pp_expire_overdue: { Args: never; Returns: undefined }
+      pp_mark_read: { Args: { p_actor: string }; Returns: undefined }
+      pp_notify: {
+        Args: {
+          p_msg: string
+          p_request: string
+          p_type: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      pp_notify_admins: {
+        Args: { p_msg: string; p_request: string; p_type: string }
+        Returns: undefined
+      }
+      pp_report: {
+        Args: { p_actor: string; p_reason: string; p_request: string }
+        Returns: undefined
+      }
+      pp_reset_demo: { Args: never; Returns: undefined }
+      pp_review_report: {
+        Args: { p_actor: string; p_report: string }
+        Returns: undefined
+      }
+      pp_role: { Args: { p_actor: string }; Returns: string }
+      pp_send_message: {
+        Args: { p_actor: string; p_request: string; p_text: string }
+        Returns: undefined
+      }
+      pp_set_approved: {
+        Args: { p_actor: string; p_approved: boolean; p_user: string }
+        Returns: undefined
+      }
+      pp_set_leaderboard: {
+        Args: { p_actor: string; p_public: boolean }
+        Returns: undefined
+      }
+      pp_update_volunteer: {
+        Args: { p_actor: string; p_availability: string; p_interests: string[] }
+        Returns: undefined
       }
     }
     Enums: {

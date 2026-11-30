@@ -77,6 +77,8 @@
   --color-bronze: var(--bronze);
   --color-on-light: var(--on-light);
   --color-cta: var(--cta);
+  --color-indigo: var(--indigo);
+  --color-teal: var(--teal);
   --color-google-bg: var(--google-bg);
   --color-google-border: var(--google-border);
   --color-google-text: var(--google-text);
@@ -112,6 +114,8 @@
   --bronze: oklch(0.666 0.132 61.3);
   --on-light: oklch(0.183 0.004 286);
   --cta: oklch(1 0 0);
+  --indigo: oklch(0.74 0.13 280);
+  --teal: oklch(0.8 0.12 175);
   --google-bg: #131314;
   --google-border: #8e918f;
   --google-text: #e3e3e3;

@@ -29,12 +29,10 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## HeroPulse
-- App state lives in React context (src/lib/hero-store.tsx) seeded from src/data/seed.ts; the signed-in hero's progress comes from public.profiles and replaces the demo user via applySavedProfile.
-- Game rules (join, unlock, leaderboard sort) are pure functions in src/lib/hero-logic.ts, tested in src/test/hero-logic.test.ts.
-- App UI pieces live in src/components/hero/, one small component per file.
-- AI mission suggestions run in src/lib/recommend.functions.ts via @lovable.dev/ai-gateway (Responses, strict json_schema) so prompts and keys stay server-side; the client sends the current missions list since state is client-only.
-- All demo content (users, missions, articles, achievements) lives only in src/data/seed.ts and is labelled "Demo" in the UI, so it can be swapped for real data in one place.
-- App tabs live under src/routes/_authenticated/ (client-only gate to /auth); /splash and /auth are public.
-- Progress changes only through the join_mission RPC (security definer, points capped, once per mission); profiles has no client UPDATE grant so heroes can't edit their own points.
-- Sign-out does a full page load to /auth so the previous hero's in-memory state is dropped.
+## PeerPulse
+- Rebuilt from HeroPulse as PeerPulse (campus assistance); keeps the HeroPulse dark palette, Space Grotesk/Inter and 20px card radius by user request, not the brief's light colors.
+- No real sign-in: a demo identity is chosen in memory (src/lib/demo-user.tsx) so judges can switch roles; reload returns to the landing choice.
+- Data lives in public.pp_* tables, readable by anyone; every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Demo-only trust of p_actor is documented in README.
+- One snapshot query (pulseQuery in src/lib/pulse-data.ts) polled every 3s feeds all pages; mutations invalidate ["pulse"]. Fine at demo scale.
+- Pure rules in src/lib/pulse-logic.ts, tested in src/test/pulse-logic.test.ts; UI pieces in src/components/pulse/.
+- Legacy public.profiles / join_mission from HeroPulse are unused and left in place.
