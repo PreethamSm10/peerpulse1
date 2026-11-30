@@ -22,7 +22,7 @@ export function ChatPanel({ me, requestId, messages, users, readOnly }: { me: PU
           return (
             <li key={m.id} className={cn("max-w-[85%] rounded-2xl px-3 py-2 text-sm", mine ? "ml-auto bg-primary text-primary-foreground" : "bg-secondary")}>
               <p className={cn("text-[11px] font-semibold", mine ? "text-primary-foreground/80" : "text-muted-foreground")}>
-                {users.find((u) => u.id === m.sender_id)?.name ?? "Demo user"} · {new Date(m.sent_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                {users.find((u) => u.id === m.sender_id)?.name ?? "Student"} · {new Date(m.sent_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </p>
               <p className="break-words">{m.text}</p>
             </li>

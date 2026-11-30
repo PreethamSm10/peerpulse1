@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Download, RotateCcw } from "lucide-react";
+import { Download } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { BarCard, LineCard } from "@/components/pulse/AdminCharts";
 import { AppShell } from "@/components/pulse/AppShell";
@@ -58,7 +58,6 @@ function Admin() {
         <PageHeading accent="In focus.">Campus pulse.</PageHeading>
         <div className="flex flex-wrap gap-2">
           <Btn variant="secondary" onClick={exportCsv}><Download size={16} /> Export CSV</Btn>
-          <Btn variant="secondary" disabled={busy} onClick={() => action.mutate({ name: "pp_reset_demo", args: {}, success: "Demo data restored." })}><RotateCcw size={16} /> Reset demo data</Btn>
         </div>
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Anonymised analytics. Open a request to see identifiable details.</p>
@@ -117,7 +116,7 @@ function Admin() {
         </Card>
         <Card className="space-y-3">
           <h2 className="font-display font-bold">Volunteer approval</h2>
-          <p className="text-xs text-muted-foreground">Demo only: approval does not verify anyone.</p>
+          <p className="text-xs text-muted-foreground">Approval is separate from identity verification.</p>
           {volunteers.map((v) => (
             <label key={v.id} className="flex items-center justify-between gap-3 text-sm">
               <span className="min-w-0 truncate">{v.name} <span className="text-muted-foreground">· {v.department}</span></span>

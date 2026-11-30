@@ -47,7 +47,7 @@ function VolunteerDashboard() {
     <AppShell>
       <PageHeading accent="Real impact.">A little help.</PageHeading>
       <p className="mt-4 font-semibold">{me.name}</p>
-      <p className="text-sm text-muted-foreground">{me.department} · demo identity, not verified{me.approved ? " · approved (demo)" : ""}</p>
+      <p className="text-sm text-muted-foreground">{me.department}{me.approved ? " · approved volunteer" : ""}</p>
       <div className="mt-5 grid grid-cols-3 gap-2"><StatCard label="Confirmed help" value={verified.length} /><StatCard label="Assignments" value={active.length} /><StatCard label="Interests" value={me.interests.length} /></div>
       <Card className="mt-5 flex items-center justify-between gap-3">
         <div>

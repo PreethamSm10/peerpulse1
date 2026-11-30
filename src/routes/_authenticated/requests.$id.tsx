@@ -1,5 +1,6 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Eye } from "lucide-react";
+import { CompletionView } from "@/components/pulse/CompletionView";
 import { AppShell } from "@/components/pulse/AppShell";
 import { PriorityBadge, StatusBadge } from "@/components/pulse/Badges";
 import { Btn } from "@/components/pulse/Btn";
@@ -61,9 +62,10 @@ function RequestDetail() {
     <AppShell>
       {isAdmin && (
         <p className="mb-4 flex items-center gap-2 rounded-2xl border border-highlight/40 bg-highlight/10 px-3 py-2 text-xs font-semibold text-highlight">
-          <Eye size={14} /> Access is logged in this demo
+          <Eye size={14} /> Administrative access
         </p>
       )}
+      {privileged && r.status === "completed" && <CompletionView confirmed={r.confirmed_by_requester} role={me.role} />}
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-display text-sm font-bold text-muted-foreground">#{r.number}</span>
         <PriorityBadge priority={r.priority} />

@@ -2,13 +2,15 @@ import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Snapshot } from "./pulse-types";
+import { studentDisplayName } from "./student-display";
 
 async function fetchSnapshot(userId: string | null): Promise<Snapshot> {
   if (!userId) return { users: [], requests: [], claims: [], messages: [], notifications: [], reports: [], events: [], publicLeaderboard: true };
   // Rows come from one checked action that returns only what the signed-in person may see.
   const { data, error } = await supabase.rpc("pp_snapshot", { p_actor: userId });
   if (error) throw new Error(error.message);
-  return data as unknown as Snapshot;
+  const snapshot = data as unknown as Snapshot;
+  return { ...snapshot, users: snapshot.users.map(user => ({ ...user, name: studentDisplayName(user.id, user.name) })) };
 }
 
 // Small demo dataset: one snapshot per signed-in person, polled every 3 seconds so chat and the feed stay current.

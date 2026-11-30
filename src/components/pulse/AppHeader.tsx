@@ -4,7 +4,6 @@ import { useMe } from "@/lib/demo-user";
 import { NotificationsBell } from "./NotificationsBell";
 import { RoleSwitcher } from "./RoleSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
-import { DemoBadge } from "./Badges";
 
 export function AppHeader() {
   const { me, snap } = useMe();
@@ -21,7 +20,6 @@ export function AppHeader() {
         <RoleSwitcher role={me?.role ?? null} />
         {me && <NotificationsBell userId={me.id} items={snap.notifications.filter((n) => n.user_id === me.id)} />}
       </div>
-      <div className="col-span-2"><DemoBadge /></div>
     </header>
   );
 }

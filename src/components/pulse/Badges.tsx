@@ -26,6 +26,3 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
   return <span className={cn(pill, tone)}>{priority === "critical" ? "Critical" : priority === "high" ? "High" : "Normal"}</span>;
 }
 
-export function DemoBadge() {
-  return <span className={cn(pill, "border border-highlight/40 bg-highlight/10 text-highlight")}>Demo data</span>;
-}

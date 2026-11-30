@@ -42,7 +42,7 @@ function Recognition() {
   return (
     <AppShell>
       <PageHeading accent="Worth celebrating.">Campus kindness.</PageHeading>
-      <p className="mt-1 text-sm text-muted-foreground">Verified, requester-confirmed completions by department. Demo display names only.</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Requester-confirmed contributions. Campus kindness, recognised.</p>
       {snap.publicLeaderboard && <div className="mt-5 grid grid-cols-3 gap-2"><StatCard label="Confirmed help" value={total} /><StatCard label="Volunteers" value={people} /><StatCard label="Departments" value={board.length} /></div>}
       <h2 className="mt-8 font-display text-xl font-bold">Department leaderboard</h2>
       <div className="mt-4 grid grid-cols-4 rounded-full bg-secondary p-1" role="group" aria-label="Leaderboard period">

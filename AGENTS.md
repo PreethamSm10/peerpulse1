@@ -38,3 +38,5 @@ use the editor.
 - Recognition time windows are display-only UTC calendar filters in recognition-view.ts; the existing department leaderboard remains the sole confirmation-based counting source, preserving contribution rules.
 - Shared page headings, category artwork and stat tiles provide the reference-style presentation without changing data actions or route structure.
 - Legacy public.profiles / join_mission from HeroPulse are unused and left in place.
+- Sample identity display aliases are applied at the snapshot boundary, keyed by exact seeded UUIDs, so real account names and stored records remain unchanged.
+- Completion presentation lives on the existing request detail page and reads its persisted confirmation state; it never grants contributions or changes request actions.

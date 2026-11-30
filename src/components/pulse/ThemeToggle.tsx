@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { Btn } from "./Btn";
 
 export function ThemeToggle() {
   const [light, setLight] = useState(false);
@@ -11,8 +12,8 @@ export function ThemeToggle() {
     try { localStorage.setItem("pp-theme", next ? "light" : "dark"); } catch { /* ignore */ }
   };
   return (
-    <button type="button" onClick={toggle} aria-label={light ? "Switch to dark mode" : "Switch to light mode"} className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-card hover:bg-secondary">
+    <Btn variant="secondary" type="button" onClick={toggle} title={light ? "Switch to dark mode" : "Switch to light mode"} aria-label={light ? "Switch to dark mode" : "Switch to light mode"} className="size-10 shrink-0 p-0">
       {light ? <Moon size={18} /> : <Sun size={18} />}
-    </button>
+    </Btn>
   );
 }
