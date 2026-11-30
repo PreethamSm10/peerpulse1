@@ -69,7 +69,8 @@ function RequestDetail() {
         <PriorityBadge priority={r.priority} />
         <StatusBadge status={expired ? "expired" : r.status} />
       </div>
-      <h1 className="mt-3 font-display text-xl font-bold leading-snug">{r.description}</h1>
+      <p className="mt-4 text-xs font-semibold text-primary">{r.category}</p>
+      <h1 className="mt-2 break-words font-display text-3xl font-bold leading-tight">{r.description}</h1>
       <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
         <dt className="text-muted-foreground">Category</dt><dd>{r.category}</dd>
         <dt className="text-muted-foreground">Block</dt><dd>{r.block}</dd>

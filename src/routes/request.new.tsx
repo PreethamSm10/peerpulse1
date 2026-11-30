@@ -13,6 +13,7 @@ import { pulseQuery, rpc } from "@/lib/pulse-data";
 import { suggestCategory } from "@/lib/pulse-logic";
 import { BLOCKS, CATEGORIES, type Category, type Priority } from "@/lib/pulse-types";
 import { cn } from "@/lib/utils";
+import { PageHeading } from "@/components/pulse/PageHeading";
 
 export const Route = createFileRoute("/request/new")({
   head: () => ({
@@ -75,7 +76,7 @@ function NewRequest() {
 
   return (
     <AppShell>
-      <h1 className="font-display text-2xl font-bold">New request</h1>
+      <PageHeading accent="Ask your campus.">Need a hand?</PageHeading>
       <form className="mt-5 space-y-5" onSubmit={(e) => { e.preventDefault(); if (valid) create.mutate(); }}>
         <Field
           label="Short description"

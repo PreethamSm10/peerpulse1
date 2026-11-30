@@ -11,6 +11,9 @@ import { useMe } from "@/lib/demo-user";
 import { pulseQuery, usePulseAction } from "@/lib/pulse-data";
 import { verifiedCompletions } from "@/lib/pulse-logic";
 import { CATEGORIES } from "@/lib/pulse-types";
+import { PageHeading } from "@/components/pulse/PageHeading";
+import { StatCard } from "@/components/pulse/StatCard";
+import { Award } from "lucide-react";
 
 export const Route = createFileRoute("/volunteer")({
   head: () => ({
@@ -42,8 +45,10 @@ function VolunteerDashboard() {
 
   return (
     <AppShell>
-      <h1 className="font-display text-2xl font-bold">{me.name}</h1>
+      <PageHeading accent="Real impact.">A little help.</PageHeading>
+      <p className="mt-4 font-semibold">{me.name}</p>
       <p className="text-sm text-muted-foreground">{me.department} · demo identity, not verified{me.approved ? " · approved (demo)" : ""}</p>
+      <div className="mt-5 grid grid-cols-3 gap-2"><StatCard label="Confirmed help" value={verified.length} /><StatCard label="Assignments" value={active.length} /><StatCard label="Interests" value={me.interests.length} /></div>
       <Card className="mt-5 flex items-center justify-between gap-3">
         <div>
           <p className="font-semibold">{me.availability === "available" ? "Available" : "Unavailable"}</p>
@@ -66,8 +71,8 @@ function VolunteerDashboard() {
           </div>
         </fieldset>
       </Card>
-      <Card className="mt-3">
-        <p className="mb-3 font-semibold">{verified.length} verified contribution{verified.length === 1 ? "" : "s"}</p>
+      <Card className="mt-5">
+        <p className="mb-3 flex items-center gap-2 font-semibold"><Award className="text-highlight" size={22} /> {verified.length} verified contribution{verified.length === 1 ? "" : "s"}</p>
         <MilestoneBar count={verified.length} />
       </Card>
       <section className="mt-6 space-y-3" aria-labelledby="act-h">

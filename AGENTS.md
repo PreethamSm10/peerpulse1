@@ -35,4 +35,6 @@ use the editor.
 - Data lives in public.pp_* tables, read only through the pp_snapshot RPC (filtered per demo actor, no direct table SELECT); every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Demo-only trust of p_actor is documented in README.
 - One snapshot query (pulseQuery in src/lib/pulse-data.ts) polled every 3s feeds all pages; mutations invalidate ["pulse"]. Fine at demo scale.
 - Pure rules in src/lib/pulse-logic.ts, tested in src/test/pulse-logic.test.ts; UI pieces in src/components/pulse/.
+- Recognition time windows are display-only UTC calendar filters in recognition-view.ts; the existing department leaderboard remains the sole confirmation-based counting source, preserving contribution rules.
+- Shared page headings, category artwork and stat tiles provide the reference-style presentation without changing data actions or route structure.
 - Legacy public.profiles / join_mission from HeroPulse are unused and left in place.

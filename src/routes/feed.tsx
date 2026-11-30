@@ -13,6 +13,9 @@ import { pulseQuery, usePulseAction } from "@/lib/pulse-data";
 import { canClaim, feedFor, isExpired, recommendedFor } from "@/lib/pulse-logic";
 import { BLOCKS, CATEGORIES, type PRequest } from "@/lib/pulse-types";
 import { cn } from "@/lib/utils";
+import { PageHeading } from "@/components/pulse/PageHeading";
+import { StatCard } from "@/components/pulse/StatCard";
+import { verifiedCompletions } from "@/lib/pulse-logic";
 
 export const Route = createFileRoute("/feed")({
   head: () => ({
@@ -74,17 +77,24 @@ function Feed() {
 
   return (
     <AppShell>
-      <h1 className="font-display text-2xl font-bold">Volunteer feed</h1>
+      <PageHeading accent="Lend a hand.">Your campus calls.</PageHeading>
+      <div className="mt-5 grid grid-cols-3 gap-2">
+        <StatCard label="Open requests" value={all.filter(r => !isExpired(r, now)).length} />
+        <StatCard label="For you" value={recommended.length} />
+        <StatCard label="Confirmed help" value={verifiedCompletions(snap).filter(v => v.volunteerId === me.id).length} />
+      </div>
       {me.availability !== "available" ? (
         <p className="mt-4 text-sm text-muted-foreground">You're set as unavailable, so new requests are hidden. Turn availability on in your dashboard.</p>
       ) : (
         <>
           {recommended.length > 0 && (
-            <section className="mt-5 space-y-3" aria-labelledby="rec-h">
-              <h2 id="rec-h" className="font-display text-lg font-bold text-teal">Recommended for you</h2>
+            <section className="mt-7 space-y-3" aria-labelledby="rec-h">
+              <h2 id="rec-h" className="font-display text-lg font-bold">Recommended <span className="text-primary">for you</span></h2>
+              <div className="request-carousel no-scrollbar">
               {recommended.map(({ request, reason }) => (
-                <RequestCard key={request.id} request={request} now={now} reason={reason} action={claimButton(request)} />
+                <RequestCard key={request.id} request={request} now={now} reason={reason} action={claimButton(request)} visual />
               ))}
+              </div>
             </section>
           )}
           <div className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-1" role="group" aria-label="Filters">
@@ -93,6 +103,7 @@ function Feed() {
             {filter("Block", block, setBlock, BLOCKS)}
           </div>
           <section className="mt-4 space-y-3" aria-label="All requests">
+            <h2 className="font-display text-lg font-bold">Campus requests <span className="text-muted-foreground text-sm">({list.length})</span></h2>
             {list.length === 0 && <p className="text-sm text-muted-foreground">No requests match these filters.</p>}
             {list.map((r) => <RequestCard key={r.id} request={r} now={now} action={claimButton(r)} />)}
           </section>

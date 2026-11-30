@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HandHeart, ShieldAlert, UserCog } from "lucide-react";
+import { HandHeart, ShieldAlert, UserCog, BookOpen, MapPinned } from "lucide-react";
 import { AppShell } from "@/components/pulse/AppShell";
-import { DemoBadge } from "@/components/pulse/Badges";
 import { Btn } from "@/components/pulse/Btn";
 import { Card } from "@/components/pulse/Card";
 import { useChooseRole } from "@/components/pulse/RoleSwitcher";
@@ -35,19 +34,19 @@ function Landing() {
   const choose = useChooseRole();
   return (
     <AppShell>
-      <DemoBadge />
-      <h1 className="mt-4 font-display text-[2.1rem] font-bold leading-tight text-primary">
-        Help When It Matters.
+      <h1 className="font-display text-4xl font-bold leading-tight">
+        PeerPulse.
         <br />
-        <span className="text-highlight">Prepared Before It Happens.</span>
+        <span className="text-primary">Campus help,<br />when it matters.</span>
       </h1>
+      <div className="campus-mark" aria-hidden="true"><span><BookOpen size={38} /></span><span><HandHeart size={42} /></span><span><MapPinned size={38} /></span></div>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
         Post an urgent campus request, like a spare calculator before your 2 PM lab. A student volunteer claims it, you chat privately and confirm when it's done.
       </p>
       <p className="mt-3 rounded-2xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-foreground">
         PeerPulse is a coordination tool, not an emergency service. It is a demo prototype with no official college affiliation.
       </p>
-      <section aria-labelledby="demo-access" className="mt-8 space-y-3">
+      <section aria-labelledby="demo-access" className="mt-6 space-y-3">
         <h2 id="demo-access" className="font-display text-lg font-bold">Demo access</h2>
         <p className="text-xs text-muted-foreground">Demo identities are not verified users. Switch roles anytime from the header.</p>
         {roles.map(({ role, label, text, Icon }) => (

@@ -145,7 +145,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <DemoUserProvider>
         <Outlet />
-        <Toaster position="top-center" theme="dark" />
+        <Toaster position="bottom-center" offset={88} theme="dark" />
       </DemoUserProvider>
     </QueryClientProvider>
   );

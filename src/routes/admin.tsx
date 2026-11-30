@@ -3,7 +3,6 @@ import { Download, RotateCcw } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { BarCard, LineCard } from "@/components/pulse/AdminCharts";
 import { AppShell } from "@/components/pulse/AppShell";
-import { DemoBadge } from "@/components/pulse/Badges";
 import { Btn } from "@/components/pulse/Btn";
 import { Card } from "@/components/pulse/Card";
 import { RolePrompt } from "@/components/pulse/RolePrompt";
@@ -13,6 +12,7 @@ import { useNow } from "@/components/pulse/useNow";
 import { useMe } from "@/lib/demo-user";
 import { pulseQuery, usePulseAction } from "@/lib/pulse-data";
 import { adminStats, analyticsCsv, countBy, requestsPerDay, resourceShortages } from "@/lib/pulse-logic";
+import { PageHeading } from "@/components/pulse/PageHeading";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -54,11 +54,8 @@ function Admin() {
 
   return (
     <AppShell wide>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <h1 className="font-display text-2xl font-bold">Admin dashboard</h1>
-          <DemoBadge />
-        </div>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <PageHeading accent="In focus.">Campus pulse.</PageHeading>
         <div className="flex flex-wrap gap-2">
           <Btn variant="secondary" onClick={exportCsv}><Download size={16} /> Export CSV</Btn>
           <Btn variant="secondary" disabled={busy} onClick={() => action.mutate({ name: "pp_reset_demo", args: {}, success: "Demo data restored." })}><RotateCcw size={16} /> Reset demo data</Btn>
@@ -66,7 +63,7 @@ function Admin() {
       </div>
       <p className="mt-1 text-sm text-muted-foreground">Anonymised analytics. Open a request to see identifiable details.</p>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-7">
+      <div className="no-scrollbar mt-5 grid auto-cols-[130px] grid-flow-col gap-3 overflow-x-auto pb-2 lg:grid-flow-row lg:grid-cols-7 lg:auto-cols-auto">
         <StatCard label="Total requests" value={s.total} />
         <StatCard label="Open" value={s.open} />
         <StatCard label="Matched" value={s.matched} />
