@@ -14,7 +14,7 @@ import { ArticleCard } from "@/components/hero/ArticleCard";
 import { useHero } from "@/lib/hero-store";
 import { MissionMatcher } from "@/components/hero/MissionMatcher";
 
-export const Route = createFileRoute("/home")({
+export const Route = createFileRoute("/_authenticated/home")({
   head: () => ({
     meta: [
       { title: "Home — HeroPulse" },

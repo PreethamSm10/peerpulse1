@@ -1,29 +1,44 @@
-import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { applyJoin, type HeroState } from "./hero-logic";
+import { applyJoin, applySavedProfile, type HeroState, type SavedProfile } from "./hero-logic";
 import { createSeedState } from "@/data/seed";
+import { supabase } from "@/integrations/supabase/client";
 
 interface HeroCtx {
   state: HeroState;
   joinMission: (id: string) => void;
   markAchievementsSeen: () => void;
+  loadProfile: (p: SavedProfile) => void;
 }
 
 const Ctx = createContext<HeroCtx | null>(null);
 
 export function HeroProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<HeroState>(createSeedState);
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
-  const joinMission = useCallback(
-    (id: string) => {
-      const res = applyJoin(state, id);
-      if (res.pointsAdded === 0) return;
-      setState(res.state);
-      toast.success(`+${res.pointsAdded} PTS`);
-      if (res.unlockedSupercharged) toast("Achievement unlocked: Supercharged ⚡");
-    },
-    [state],
-  );
+  const loadProfile = useCallback((p: SavedProfile) => {
+    setState((s) => applySavedProfile(s, p));
+  }, []);
+
+  const joinMission = useCallback(async (id: string) => {
+    const before = stateRef.current;
+    const mission = before.missions.find((m) => m.id === id);
+    const res = applyJoin(before, id);
+    if (!mission || res.pointsAdded === 0) return;
+    setState(res.state);
+    toast.success(`+${res.pointsAdded} PTS`);
+    if (res.unlockedSupercharged) toast("Achievement unlocked: Supercharged ⚡");
+
+    const { data, error } = await supabase.rpc("join_mission", { p_mission_id: id, p_points: mission.points });
+    if (error || !data) {
+      setState(before);
+      toast.error("Couldn't save that mission. Please try again.");
+      return;
+    }
+    setState((s) => applySavedProfile(s, data));
+  }, []);
 
   const markAchievementsSeen = useCallback(() => {
     setState((s) => ({
@@ -33,7 +48,11 @@ export function HeroProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
-  return <Ctx.Provider value={{ state, joinMission, markAchievementsSeen }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ state, joinMission: (id) => void joinMission(id), markAchievementsSeen, loadProfile }}>
+      {children}
+    </Ctx.Provider>
+  );
 }
 
 export function useHero() {

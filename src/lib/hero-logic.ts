@@ -115,3 +115,45 @@ export function sortLeaderboard(state: HeroState, period: Period): RankedRow[] {
     .sort((a, b) => b.points - a.points)
     .map((r, i) => ({ ...r, rank: i + 1 }));
 }
+
+export interface SavedProfile {
+  id: string;
+  name: string;
+  avatar_initials: string;
+  points: number;
+  streak: number;
+  daily_rewards: number;
+  weekly_missions: number;
+  joined_mission_ids: string[];
+}
+
+/** Puts a signed-in hero's saved progress into the app state, replacing the demo "me". */
+export function applySavedProfile(state: HeroState, p: SavedProfile): HeroState {
+  const oldId = state.me.id;
+  const joined = new Set(p.joined_mission_ids);
+  const meBase: Profile = {
+    ...state.me,
+    id: p.id,
+    name: p.name,
+    avatar_initials: p.avatar_initials,
+    points: p.points,
+    streak: p.streak,
+    daily_rewards: p.daily_rewards,
+    weekly_missions: p.weekly_missions,
+  };
+  const leaderboard = [
+    ...state.leaderboard.filter((e) => e.user_id !== oldId && e.user_id !== p.id),
+    ...PERIODS.map((period) => ({ user_id: p.id, period, points: p.points })),
+  ];
+  const next: HeroState = {
+    ...state,
+    me: meBase,
+    leaderboard,
+    missions: state.missions.map((m) => ({ ...m, joined: joined.has(m.id) })),
+    achievements: state.achievements.map((a) =>
+      a.id === "supercharged" ? { ...a, unlocked: joined.size >= SUPERCHARGE_THRESHOLD } : a.id === "first-step" ? { ...a, unlocked: joined.size >= 1 } : a,
+    ),
+  };
+  const rank = sortLeaderboard(next, "year").find((r) => r.user.id === p.id)?.rank ?? meBase.rank;
+  return { ...next, me: { ...meBase, rank } };
+}

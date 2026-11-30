@@ -9,7 +9,7 @@ import { LeaderboardRow } from "@/components/hero/LeaderboardRow";
 import { sortLeaderboard, type Period } from "@/lib/hero-logic";
 import { useHero } from "@/lib/hero-store";
 
-export const Route = createFileRoute("/ranks")({
+export const Route = createFileRoute("/_authenticated/ranks")({
   head: () => ({
     meta: [
       { title: "Ranks — HeroPulse" },
