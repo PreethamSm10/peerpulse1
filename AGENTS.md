@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## HeroPulse
+- App state lives in React context (src/lib/hero-store.tsx) seeded from src/lib/seed.ts; no browser storage, per the brief.
+- Game rules (join, unlock, leaderboard sort) are pure functions in src/lib/hero-logic.ts, tested in src/test/hero-logic.test.ts.
+- App UI pieces live in src/components/hero/, one small component per file.
