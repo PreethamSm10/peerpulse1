@@ -12,7 +12,7 @@ import { claimFor } from "@/lib/pulse-logic";
 import { PageHeading } from "@/components/pulse/PageHeading";
 import { StatCard } from "@/components/pulse/StatCard";
 
-export const Route = createFileRoute("/my")({
+export const Route = createFileRoute("/_authenticated/my")({
   head: () => ({
     meta: [
       { title: "My requests — PeerPulse" },
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/my")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: MyRequests,

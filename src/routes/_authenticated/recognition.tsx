@@ -14,7 +14,7 @@ import { useNow } from "@/components/pulse/useNow";
 import { PERIODS, recognitionWindow, type RecognitionPeriod } from "@/lib/recognition-view";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/recognition")({
+export const Route = createFileRoute("/_authenticated/recognition")({
   head: () => ({
     meta: [
       { title: "Recognition — PeerPulse" },
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/recognition")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: Recognition,

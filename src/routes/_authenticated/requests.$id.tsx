@@ -15,7 +15,7 @@ import { useMe } from "@/lib/demo-user";
 import { pulseQuery, usePulseAction } from "@/lib/pulse-data";
 import { canClaim, claimFor, isExpired } from "@/lib/pulse-logic";
 
-export const Route = createFileRoute("/requests/$id")({
+export const Route = createFileRoute("/_authenticated/requests/$id")({
   head: () => ({
     meta: [
       { title: "Request — PeerPulse" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/requests/$id")({
     ],
   }),
   loader: async ({ context, params }) => {
-    const snap = await context.queryClient.fetchQuery(pulseQuery());
+    const snap = await context.queryClient.fetchQuery(pulseQuery(context.userId));
     if (!snap.requests.some((r) => r.id === params.id)) throw notFound();
   },
   errorComponent: RouteError,

@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "../integrations/supabase/client";
-import { DemoUserProvider } from "../lib/demo-user";
 import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
@@ -115,8 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Applies the saved light/dark choice before paint. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('pp-theme')==='light')document.documentElement.classList.add('light')}catch(e){}" }} />
         <HeadContent />
       </head>
       <body>
@@ -143,10 +144,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <DemoUserProvider>
-        <Outlet />
-        <Toaster position="bottom-center" offset={128} theme="dark" />
-      </DemoUserProvider>
+      <Outlet />
+      <Toaster position="bottom-center" offset={128} />
     </QueryClientProvider>
   );
 }

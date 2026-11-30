@@ -15,7 +15,7 @@ import { BLOCKS, CATEGORIES, type Category, type Priority } from "@/lib/pulse-ty
 import { cn } from "@/lib/utils";
 import { PageHeading } from "@/components/pulse/PageHeading";
 
-export const Route = createFileRoute("/request/new")({
+export const Route = createFileRoute("/_authenticated/request/new")({
   head: () => ({
     meta: [
       { title: "New request — PeerPulse" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/request/new")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   component: NewRequest,
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,

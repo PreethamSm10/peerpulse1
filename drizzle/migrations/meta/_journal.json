@@ -29,6 +29,13 @@
       "when": 1796032180017,
       "tag": "0003_peerpulse_private_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796035091281,
+      "tag": "0004_migration",
+      "breakpoints": true
     }
   ]
 }

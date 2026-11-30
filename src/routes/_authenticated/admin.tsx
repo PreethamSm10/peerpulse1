@@ -14,7 +14,7 @@ import { pulseQuery, usePulseAction } from "@/lib/pulse-data";
 import { adminStats, analyticsCsv, countBy, requestsPerDay, resourceShortages } from "@/lib/pulse-logic";
 import { PageHeading } from "@/components/pulse/PageHeading";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Admin dashboard — PeerPulse" },
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/admin")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: Admin,

@@ -404,6 +404,10 @@ export type Database = {
         Returns: string
       }
       pp_expire_overdue: { Args: never; Returns: undefined }
+      pp_make_admin: {
+        Args: { p_department: string; p_name: string; p_user: string }
+        Returns: undefined
+      }
       pp_mark_read: { Args: { p_actor: string }; Returns: undefined }
       pp_notify: {
         Args: {
@@ -416,6 +420,10 @@ export type Database = {
       }
       pp_notify_admins: {
         Args: { p_msg: string; p_request: string; p_type: string }
+        Returns: undefined
+      }
+      pp_onboard: {
+        Args: { p_department: string; p_name: string; p_role: string }
         Returns: undefined
       }
       pp_report: {

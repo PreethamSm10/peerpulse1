@@ -4,13 +4,14 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Snapshot } from "./pulse-types";
 
 async function fetchSnapshot(userId: string | null): Promise<Snapshot> {
-  // Rows come from one checked action that returns only what this demo person may see.
-  const { data, error } = await supabase.rpc("pp_snapshot", { p_actor: userId ?? "00000000-0000-0000-0000-000000000000" });
+  if (!userId) return { users: [], requests: [], claims: [], messages: [], notifications: [], reports: [], events: [], publicLeaderboard: true };
+  // Rows come from one checked action that returns only what the signed-in person may see.
+  const { data, error } = await supabase.rpc("pp_snapshot", { p_actor: userId });
   if (error) throw new Error(error.message);
   return data as unknown as Snapshot;
 }
 
-// Small demo dataset: one snapshot per demo person, polled every 3 seconds so chat and the feed stay current.
+// Small demo dataset: one snapshot per signed-in person, polled every 3 seconds so chat and the feed stay current.
 export const pulseQuery = (userId: string | null = null) =>
   queryOptions({ queryKey: ["pulse", userId], queryFn: () => fetchSnapshot(userId), refetchInterval: 3000 });
 

@@ -17,7 +17,7 @@ import { PageHeading } from "@/components/pulse/PageHeading";
 import { StatCard } from "@/components/pulse/StatCard";
 import { verifiedCompletions } from "@/lib/pulse-logic";
 
-export const Route = createFileRoute("/feed")({
+export const Route = createFileRoute("/_authenticated/feed")({
   head: () => ({
     meta: [
       { title: "Volunteer feed — PeerPulse" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/feed")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: Feed,

@@ -20,7 +20,7 @@ export const DEMO_USERS: Record<Role, string> = {
   volunteer: "00000000-0000-0000-0000-000000000002",
   admin: "00000000-0000-0000-0000-000000000005",
 };
-export const ROLE_LABEL: Record<Role, string> = { requester: "Demo Student", volunteer: "Demo Volunteer", admin: "Demo Admin" };
+export const ROLE_LABEL: Record<Role, string> = { requester: "Requester", volunteer: "Volunteer", admin: "Admin" };
 export const ROLE_HOME: Record<Role, "/my" | "/feed" | "/admin"> = { requester: "/my", volunteer: "/feed", admin: "/admin" };
 
 export interface PUser {

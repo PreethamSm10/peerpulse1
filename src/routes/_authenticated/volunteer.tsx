@@ -15,7 +15,7 @@ import { PageHeading } from "@/components/pulse/PageHeading";
 import { StatCard } from "@/components/pulse/StatCard";
 import { Award } from "lucide-react";
 
-export const Route = createFileRoute("/volunteer")({
+export const Route = createFileRoute("/_authenticated/volunteer")({
   head: () => ({
     meta: [
       { title: "Volunteer dashboard — PeerPulse" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/volunteer")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery()),
+  loader: ({ context }) => context.queryClient.ensureQueryData(pulseQuery(context.userId)),
   errorComponent: RouteError,
   notFoundComponent: RouteNotFound,
   component: VolunteerDashboard,

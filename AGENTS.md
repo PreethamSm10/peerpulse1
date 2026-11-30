@@ -30,9 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## PeerPulse
-- Rebuilt from HeroPulse as PeerPulse (campus assistance); keeps the HeroPulse dark palette, Space Grotesk/Inter and 20px card radius by user request, not the brief's light colors.
-- No real sign-in: a demo identity is chosen in memory (src/lib/demo-user.tsx) so judges can switch roles; reload returns to the landing choice.
-- Data lives in public.pp_* tables, read only through the pp_snapshot RPC (filtered per demo actor, no direct table SELECT); every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Demo-only trust of p_actor is documented in README.
+- Rebuilt from HeroPulse as PeerPulse; Space Grotesk/Inter, 20px radius. Softer dark theme by default plus a `.light` class on <html> (ThemeToggle, saved in localStorage pp-theme, applied by an inline script in __root) because the user wanted less dark and a light option.
+- Real accounts (email, Google, Lovable) via Lovable Cloud auth; in-app pages live under src/routes/_authenticated/ (client-only gate). useMe (src/lib/demo-user.tsx) reads userId from route context. Role is chosen at /welcome: requester/volunteer via pp_onboard; admin only via the becomeAdmin server fn after checking the ADMIN_PASSWORD secret (pp_make_admin is service-role only).
+- Data lives in public.pp_* tables, read only through the pp_snapshot RPC (filtered per demo actor, no direct table SELECT); every write goes through security-definer pp_* RPCs that enforce the rules (atomic claim, no critical/expired claims, 5 requests/hour, confirmation before counts). Every pp_* RPC rejects a p_actor that is not auth.uid(), so callers cannot act as someone else. pp_reset_demo is admin-only and deletes only seeded 00000000-… users.
 - One snapshot query (pulseQuery in src/lib/pulse-data.ts) polled every 3s feeds all pages; mutations invalidate ["pulse"]. Fine at demo scale.
 - Pure rules in src/lib/pulse-logic.ts, tested in src/test/pulse-logic.test.ts; UI pieces in src/components/pulse/.
 - Recognition time windows are display-only UTC calendar filters in recognition-view.ts; the existing department leaderboard remains the sole confirmation-based counting source, preserving contribution rules.
