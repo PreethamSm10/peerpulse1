@@ -55,7 +55,7 @@ function Home() {
         </section>
 
         <section className="flex flex-col gap-3">
-          <SectionHeading title="Latest Missions" arrowLabel="See all missions" />
+          <SectionHeading title="Latest Missions" extra={<span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Demo</span>} arrowLabel="See all missions" />
           <ScrollRow label="Missions">
             {state.missions.map((m) => <MissionCard key={m.id} mission={m} onOpen={() => setOpenId(m.id)} />)}
           </ScrollRow>
@@ -92,7 +92,7 @@ function Home() {
         </section>
 
         <section className="flex flex-col gap-3">
-          <SectionHeading title="Reads for heroes" arrowLabel="See all reads" />
+          <SectionHeading title="Reads for heroes" extra={<span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Demo</span>} arrowLabel="See all reads" />
           <ScrollRow label="Articles">
             {state.articles.map((a) => <ArticleCard key={a.id} article={a} />)}
           </ScrollRow>

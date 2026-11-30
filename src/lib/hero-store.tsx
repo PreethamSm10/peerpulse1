@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { applyJoin, type HeroState } from "./hero-logic";
-import { createSeedState } from "./seed";
+import { createSeedState } from "@/data/seed";
 
 interface HeroCtx {
   state: HeroState;

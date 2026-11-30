@@ -16,6 +16,7 @@ export interface Mission {
   id: string;
   title: string;
   description: string;
+  location: string;
   distance_km: number;
   heroes_count: number;
   points: number;

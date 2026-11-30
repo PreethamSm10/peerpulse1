@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyJoin, PERIODS, sortLeaderboard } from "@/lib/hero-logic";
-import { createSeedState } from "@/lib/seed";
+import { createSeedState } from "@/data/seed";
 
 describe("hero logic", () => {
   it("joining a mission adds points, streak and weekly missions", () => {

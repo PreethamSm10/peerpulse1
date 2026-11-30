@@ -23,7 +23,7 @@ export function MissionMatcher({ onOpen }: { onOpen: (id: string) => void }) {
       data: {
         goals,
         minutes,
-        missions: state.missions.map(({ id, title, description, distance_km, points, joined }) => ({ id, title, description, distance_km, points, joined })),
+        missions: state.missions.map(({ id, title, description, location, distance_km, points, joined }) => ({ id, title, description, location, distance_km, points, joined })),
       },
     });
   };

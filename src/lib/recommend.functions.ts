@@ -10,6 +10,7 @@ const Input = z.object({
         id: z.string(),
         title: z.string(),
         description: z.string(),
+        location: z.string(),
         distance_km: z.number(),
         points: z.number(),
         joined: z.boolean(),
