@@ -30,8 +30,11 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## HeroPulse
-- App state lives in React context (src/lib/hero-store.tsx) seeded from src/data/seed.ts; no browser storage, per the brief.
+- App state lives in React context (src/lib/hero-store.tsx) seeded from src/data/seed.ts; the signed-in hero's progress comes from public.profiles and replaces the demo user via applySavedProfile.
 - Game rules (join, unlock, leaderboard sort) are pure functions in src/lib/hero-logic.ts, tested in src/test/hero-logic.test.ts.
 - App UI pieces live in src/components/hero/, one small component per file.
 - AI mission suggestions run in src/lib/recommend.functions.ts via @lovable.dev/ai-gateway (Responses, strict json_schema) so prompts and keys stay server-side; the client sends the current missions list since state is client-only.
 - All demo content (users, missions, articles, achievements) lives only in src/data/seed.ts and is labelled "Demo" in the UI, so it can be swapped for real data in one place.
+- App tabs live under src/routes/_authenticated/ (client-only gate to /auth); /splash and /auth are public.
+- Progress changes only through the join_mission RPC (security definer, points capped, once per mission); profiles has no client UPDATE grant so heroes can't edit their own points.
+- Sign-out does a full page load to /auth so the previous hero's in-memory state is dropped.
