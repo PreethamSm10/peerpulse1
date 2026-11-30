@@ -33,3 +33,4 @@ use the editor.
 - App state lives in React context (src/lib/hero-store.tsx) seeded from src/lib/seed.ts; no browser storage, per the brief.
 - Game rules (join, unlock, leaderboard sort) are pure functions in src/lib/hero-logic.ts, tested in src/test/hero-logic.test.ts.
 - App UI pieces live in src/components/hero/, one small component per file.
+- AI mission suggestions run in src/lib/recommend.functions.ts via @lovable.dev/ai-gateway (Responses, strict json_schema) so prompts and keys stay server-side; the client sends the current missions list since state is client-only.

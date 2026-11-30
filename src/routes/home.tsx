@@ -12,6 +12,7 @@ import { MissionSheet } from "@/components/hero/MissionSheet";
 import { AchievementCard } from "@/components/hero/AchievementCard";
 import { ArticleCard } from "@/components/hero/ArticleCard";
 import { useHero } from "@/lib/hero-store";
+import { MissionMatcher } from "@/components/hero/MissionMatcher";
 
 export const Route = createFileRoute("/home")({
   head: () => ({
@@ -59,6 +60,8 @@ function Home() {
             {state.missions.map((m) => <MissionCard key={m.id} mission={m} onOpen={() => setOpenId(m.id)} />)}
           </ScrollRow>
         </section>
+
+        <MissionMatcher onOpen={setOpenId} />
 
         <section className="flex flex-col gap-3">
           <SectionHeading
