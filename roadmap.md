@@ -7,4 +7,6 @@
 - [x] Remove visible demo wording and give existing sample identities Indian display names.
 - [x] Verify both themes and existing confirmation rules.
 - [x] DevOps setup: CI/CD pipeline, container image, health check, presentation guide.
-- [ ] Connect the project to GitHub so the pipeline runs (needs the user to connect GitHub in the editor).
+- [x] Connect the project to GitHub so the pipeline runs.
+- [x] Diagnose GitHub's container job failure and replace the unavailable Trivy action version with a verified release commit.
+- [ ] Verify the new GitHub pipeline run after this correction syncs to the linked repository.
