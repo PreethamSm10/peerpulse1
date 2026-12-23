@@ -2,10 +2,34 @@
 import { MILESTONES, type Category, type PRequest, type PUser, type Snapshot } from "./pulse-types";
 
 const KEYWORDS: [Category, string[]][] = [
-  ["Health and First Aid", ["injur", "hurt", "ankle", "bleed", "first aid", "faint", "dizzy", "sick", "fever", "sprain"]],
-  ["Equipment and Resources", ["calculator", "charger", "laptop", "cable", "multimeter", "lab coat", "breadboard", "pen", "stapler", "umbrella", "equipment"]],
-  ["Academic Assistance", ["notes", "lecture", "exam", "lab", "assignment", "manual", "study", "quiz", "syllabus"]],
-  ["Campus Navigation", ["where", "find the", "looking for", "hall", "room", "office", "directions", "located"]],
+  [
+    "Health and First Aid",
+    ["injur", "hurt", "ankle", "bleed", "first aid", "faint", "dizzy", "sick", "fever", "sprain"],
+  ],
+  [
+    "Equipment and Resources",
+    [
+      "calculator",
+      "charger",
+      "laptop",
+      "cable",
+      "multimeter",
+      "lab coat",
+      "breadboard",
+      "pen",
+      "stapler",
+      "umbrella",
+      "equipment",
+    ],
+  ],
+  [
+    "Academic Assistance",
+    ["notes", "lecture", "exam", "lab", "assignment", "manual", "study", "quiz", "syllabus"],
+  ],
+  [
+    "Campus Navigation",
+    ["where", "find the", "looking for", "hall", "room", "office", "directions", "located"],
+  ],
 ];
 
 /** Rule-based suggestion (not AI): first category whose keyword appears in the description. */
@@ -18,7 +42,9 @@ export function suggestCategory(text: string): Category | null {
 const ms = (iso: string) => new Date(iso).getTime();
 
 export function isExpired(r: PRequest, now: number): boolean {
-  return r.status === "expired" || (r.status === "open" && r.deadline !== null && ms(r.deadline) < now);
+  return (
+    r.status === "expired" || (r.status === "open" && r.deadline !== null && ms(r.deadline) < now)
+  );
 }
 
 export function canClaim(r: PRequest, now: number): boolean {
@@ -42,7 +68,9 @@ export function feedFor(s: Snapshot, me: PUser, now: number): PRequest[] {
   if (me.availability !== "available") return [];
   const day = 24 * 3600 * 1000;
   return sortFeed(
-    s.requests.filter((r) => r.status === "open" || (r.status === "expired" && now - ms(r.created_at) < day)),
+    s.requests.filter(
+      (r) => r.status === "open" || (r.status === "expired" && now - ms(r.created_at) < day),
+    ),
   );
 }
 
@@ -69,13 +97,22 @@ export function milestoneFor(count: number) {
   const next = MILESTONES.find((m) => count < m.at) ?? null;
   const prevAt = reached.at(-1)?.at ?? 0;
   const progress = next ? Math.round(((count - prevAt) / (next.at - prevAt)) * 100) : 100;
-  return { current: reached.at(-1)?.name ?? null, reached: reached.map((m) => m.name), next, progress };
+  return {
+    current: reached.at(-1)?.name ?? null,
+    reached: reached.map((m) => m.name),
+    next,
+    progress,
+  };
 }
 
 export function departmentLeaderboard(s: Snapshot) {
   const byVolunteer = new Map<string, number>();
-  for (const v of verifiedCompletions(s)) byVolunteer.set(v.volunteerId, (byVolunteer.get(v.volunteerId) ?? 0) + 1);
-  const depts = new Map<string, { department: string; total: number; people: { name: string; count: number }[] }>();
+  for (const v of verifiedCompletions(s))
+    byVolunteer.set(v.volunteerId, (byVolunteer.get(v.volunteerId) ?? 0) + 1);
+  const depts = new Map<
+    string,
+    { department: string; total: number; people: { name: string; count: number }[] }
+  >();
   for (const [id, count] of byVolunteer) {
     const u = s.users.find((x) => x.id === id);
     if (!u) continue;
@@ -103,10 +140,17 @@ export function adminStats(s: Snapshot, now: number) {
     matched: rs.filter((r) => r.status === "matched").length,
     completed: rs.filter((r) => r.status === "completed").length,
     unresolved: rs.filter(
-      (r) => ["open", "matched", "in_progress"].includes(r.status) && r.deadline !== null && ms(r.deadline) < now,
+      (r) =>
+        ["open", "matched", "in_progress"].includes(r.status) &&
+        r.deadline !== null &&
+        ms(r.deadline) < now,
     ).length,
-    avgResponseMin: responses.length ? Math.round(responses.reduce((a, b) => a + b, 0) / responses.length) : 0,
-    activeVolunteers: s.users.filter((u) => u.role === "volunteer" && u.availability === "available").length,
+    avgResponseMin: responses.length
+      ? Math.round(responses.reduce((a, b) => a + b, 0) / responses.length)
+      : 0,
+    activeVolunteers: s.users.filter(
+      (u) => u.role === "volunteer" && u.availability === "available",
+    ).length,
   };
 }
 
@@ -122,7 +166,9 @@ export function requestsPerDay(rs: PRequest[], now: number) {
 export function countBy(rs: PRequest[], field: "category" | "department") {
   const m = new Map<string, number>();
   for (const r of rs) m.set(r[field], (m.get(r[field]) ?? 0) + 1);
-  return [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  return [...m.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count);
 }
 
 /** Blocks with the most Equipment and Resources requests in the last 7 days (top three). */
@@ -131,12 +177,25 @@ export function resourceShortages(rs: PRequest[], now: number) {
   for (const r of rs)
     if (r.category === "Equipment and Resources" && now - ms(r.created_at) < 7 * 86400000)
       m.set(r.block, (m.get(r.block) ?? 0) + 1);
-  return [...m.entries()].map(([block, count]) => ({ block, count })).sort((a, b) => b.count - a.count).slice(0, 3);
+  return [...m.entries()]
+    .map(([block, count]) => ({ block, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 3);
 }
 
 /** Anonymised CSV: never includes requester or volunteer names or ids. */
 export function analyticsCsv(s: Snapshot): string {
-  const rows = [["category", "priority", "block", "department", "created_date", "status", "response_time_minutes"]];
+  const rows = [
+    [
+      "category",
+      "priority",
+      "block",
+      "department",
+      "created_date",
+      "status",
+      "response_time_minutes",
+    ],
+  ];
   for (const r of s.requests) {
     const c = claimFor(s, r.id);
     rows.push([

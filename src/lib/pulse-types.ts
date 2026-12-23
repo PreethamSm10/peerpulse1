@@ -8,20 +8,36 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-export const BLOCKS = ["Main Block", "Lab Block", "Library", "Hostel A", "Hostel B", "Sports Ground"] as const;
+export const BLOCKS = [
+  "Main Block",
+  "Lab Block",
+  "Library",
+  "Hostel A",
+  "Hostel B",
+  "Sports Ground",
+] as const;
 export const DEPARTMENTS = ["Computer Science", "Electronics", "Mechanical", "Civil"] as const;
 
 export type Role = "requester" | "volunteer" | "admin";
 export type Priority = "normal" | "high" | "critical";
-export type Status = "open" | "matched" | "in_progress" | "completed" | "cancelled" | "expired" | "escalated";
+export type Status =
+  "open" | "matched" | "in_progress" | "completed" | "cancelled" | "expired" | "escalated";
 
 export const DEMO_USERS: Record<Role, string> = {
   requester: "00000000-0000-0000-0000-000000000001",
   volunteer: "00000000-0000-0000-0000-000000000002",
   admin: "00000000-0000-0000-0000-000000000005",
 };
-export const ROLE_LABEL: Record<Role, string> = { requester: "Requester", volunteer: "Volunteer", admin: "Admin" };
-export const ROLE_HOME: Record<Role, "/my" | "/feed" | "/admin"> = { requester: "/my", volunteer: "/feed", admin: "/admin" };
+export const ROLE_LABEL: Record<Role, string> = {
+  requester: "Requester",
+  volunteer: "Volunteer",
+  admin: "Admin",
+};
+export const ROLE_HOME: Record<Role, "/my" | "/feed" | "/admin"> = {
+  requester: "/my",
+  volunteer: "/feed",
+  admin: "/admin",
+};
 
 export interface PUser {
   id: string;
@@ -50,11 +66,43 @@ export interface PRequest {
   confirmed_by_requester: boolean;
   confirmed_at: string | null;
 }
-export interface PClaim { id: string; request_id: string; volunteer_id: string; claimed_at: string }
-export interface PMessage { id: string; request_id: string; sender_id: string; text: string; sent_at: string }
-export interface PNotification { id: string; user_id: string; request_id: string | null; type: string; message: string; is_read: boolean; created_at: string }
-export interface PReport { id: string; reporter_id: string; request_id: string; reason: string; status: "open" | "reviewed"; created_at: string }
-export interface PEvent { id: string; request_id: string; label: string; actor_id: string | null; at: string }
+export interface PClaim {
+  id: string;
+  request_id: string;
+  volunteer_id: string;
+  claimed_at: string;
+}
+export interface PMessage {
+  id: string;
+  request_id: string;
+  sender_id: string;
+  text: string;
+  sent_at: string;
+}
+export interface PNotification {
+  id: string;
+  user_id: string;
+  request_id: string | null;
+  type: string;
+  message: string;
+  is_read: boolean;
+  created_at: string;
+}
+export interface PReport {
+  id: string;
+  reporter_id: string;
+  request_id: string;
+  reason: string;
+  status: "open" | "reviewed";
+  created_at: string;
+}
+export interface PEvent {
+  id: string;
+  request_id: string;
+  label: string;
+  actor_id: string | null;
+  at: string;
+}
 
 export interface Snapshot {
   users: PUser[];

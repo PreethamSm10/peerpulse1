@@ -1,0 +1,14 @@
+node_modules
+.git
+.github
+.output
+dist
+.oj-cache
+.tanstack
+.nitro
+.wrangler
+.lovable
+*.log
+*.md
+Dockerfile
+docker-compose.yml

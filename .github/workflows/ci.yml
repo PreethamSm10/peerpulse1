@@ -1,0 +1,166 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: "1.4.5"
+  NODE_VERSION: "24"
+  IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+  # ---- Stage 1: code quality gates ----
+  quality:
+    name: Lint, typecheck and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - name: Install dependencies (locked versions only)
+        run: bun install --frozen-lockfile
+      - name: Lint
+        run: bun run lint
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Unit tests (business rules)
+        run: bun run test
+
+  # ---- Stage 2: production build ----
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: quality
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - name: Build standalone server
+        run: bun run build
+        env:
+          NITRO_PRESET: node-server
+      - name: Smoke test the built server
+        run: |
+          PORT=3000 node .output/server/index.mjs &
+          for _ in $(seq 1 20); do
+            if curl -fsS http://localhost:3000/api/public/health; then exit 0; fi
+            sleep 1
+          done
+          echo "Server did not become healthy" && exit 1
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peerpulse-build-${{ github.sha }}
+          path: .output
+          include-hidden-files: true
+          retention-days: 7
+
+  # ---- Stage 3: dependency audit (report only) ----
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    needs: quality
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - name: Audit dependencies for known vulnerabilities
+        run: bun audit --audit-level=high
+        continue-on-error: true
+
+  # ---- Stage 4: container image, health-checked, scanned, published from main ----
+  docker:
+    name: Container image
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: peerpulse:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run container and wait for a healthy status
+        run: |
+          docker run -d --name peerpulse --env-file .env -p 3000:3000 peerpulse:ci
+          for _ in $(seq 1 30); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' peerpulse)
+            echo "health: $status"
+            if [ "$status" = "healthy" ]; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/api/public/health
+          curl -fsS -o /dev/null http://localhost:3000/
+      - name: Show container logs
+        if: always()
+        run: docker logs peerpulse || true
+      - name: Scan image for vulnerabilities (report only)
+        uses: aquasecurity/trivy-action@0.28.0
+        continue-on-error: true
+        with:
+          image-ref: peerpulse:ci
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "0"
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish image (main branch only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          image=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')
+          docker tag peerpulse:ci "$image:latest"
+          docker tag peerpulse:ci "$image:${GITHUB_SHA::7}"
+          docker push "$image:latest"
+          docker push "$image:${GITHUB_SHA::7}"

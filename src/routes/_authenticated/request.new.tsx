@@ -50,7 +50,7 @@ function NewRequest() {
   const [deadline, setDeadline] = useState("");
   const [ack, setAck] = useState(false);
   const suggestion = suggestCategory(description);
-  const effectiveCategory = category || (!touchedCategory ? suggestion ?? "" : "");
+  const effectiveCategory = category || (!touchedCategory ? (suggestion ?? "") : "");
 
   const create = useMutation({
     mutationFn: () =>
@@ -71,55 +71,138 @@ function NewRequest() {
     onError: (e) => toast.error(e.message),
   });
 
-  if (!me || me.role !== "requester") return <AppShell><RolePrompt role="requester" /></AppShell>;
+  if (!me || me.role !== "requester")
+    return (
+      <AppShell>
+        <RolePrompt role="requester" />
+      </AppShell>
+    );
   const valid = effectiveCategory && description.trim() && block && ack;
 
   return (
     <AppShell>
       <PageHeading accent="Ask your campus.">Need a hand?</PageHeading>
-      <form className="mt-5 space-y-5" onSubmit={(e) => { e.preventDefault(); if (valid) create.mutate(); }}>
+      <form
+        className="mt-5 space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (valid) create.mutate();
+        }}
+      >
         <Field
           label="Short description"
           htmlFor="desc"
           hint={
             <div className="flex justify-between gap-2 text-xs">
-              <span className="text-teal">{suggestion ? `Suggested: ${suggestion}. Change if needed.` : ""}</span>
-              <span className={cn("shrink-0", description.length > 260 ? "text-highlight" : "text-muted-foreground")} aria-live="polite">{description.length}/280</span>
+              <span className="text-teal">
+                {suggestion ? `Suggested: ${suggestion}. Change if needed.` : ""}
+              </span>
+              <span
+                className={cn(
+                  "shrink-0",
+                  description.length > 260 ? "text-highlight" : "text-muted-foreground",
+                )}
+                aria-live="polite"
+              >
+                {description.length}/280
+              </span>
             </div>
           }
         >
-          <textarea id="desc" required rows={3} maxLength={280} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Need a spare calculator for my 2 PM lab" className={inputCls} />
+          <textarea
+            id="desc"
+            required
+            rows={3}
+            maxLength={280}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Need a spare calculator for my 2 PM lab"
+            className={inputCls}
+          />
         </Field>
         <Field label="Category" htmlFor="cat">
-          <select id="cat" required value={effectiveCategory} onChange={(e) => { setTouchedCategory(true); setCategory(e.target.value as Category); }} className={inputCls}>
-            <option value="" disabled>Choose a category</option>
-            {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+          <select
+            id="cat"
+            required
+            value={effectiveCategory}
+            onChange={(e) => {
+              setTouchedCategory(true);
+              setCategory(e.target.value as Category);
+            }}
+            className={inputCls}
+          >
+            <option value="" disabled>
+              Choose a category
+            </option>
+            {CATEGORIES.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
           </select>
         </Field>
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">Priority</legend>
           <div className="grid grid-cols-3 gap-2">
             {PRIORITIES.map((p) => (
-              <label key={p.value} className={cn("cursor-pointer rounded-2xl border px-2 py-2.5 text-center text-sm font-semibold transition-colors", priority === p.value ? (p.value === "critical" ? "border-destructive bg-destructive/15" : "border-primary bg-primary/15") : "border-border bg-secondary hover:border-muted-foreground")}>
-                <input type="radio" name="priority" value={p.value} checked={priority === p.value} onChange={() => setPriority(p.value)} className="sr-only" />
+              <label
+                key={p.value}
+                className={cn(
+                  "cursor-pointer rounded-2xl border px-2 py-2.5 text-center text-sm font-semibold transition-colors",
+                  priority === p.value
+                    ? p.value === "critical"
+                      ? "border-destructive bg-destructive/15"
+                      : "border-primary bg-primary/15"
+                    : "border-border bg-secondary hover:border-muted-foreground",
+                )}
+              >
+                <input
+                  type="radio"
+                  name="priority"
+                  value={p.value}
+                  checked={priority === p.value}
+                  onChange={() => setPriority(p.value)}
+                  className="sr-only"
+                />
                 {p.label}
               </label>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground">{PRIORITIES.find((p) => p.value === priority)?.help}</p>
+          <p className="text-xs text-muted-foreground">
+            {PRIORITIES.find((p) => p.value === priority)?.help}
+          </p>
         </fieldset>
         {priority === "critical" && <EmergencyPanel canEscalate={false} />}
         <Field label="Block" htmlFor="block">
-          <select id="block" required value={block} onChange={(e) => setBlock(e.target.value)} className={inputCls}>
-            <option value="" disabled>Choose a block</option>
-            {BLOCKS.map((b) => <option key={b}>{b}</option>)}
+          <select
+            id="block"
+            required
+            value={block}
+            onChange={(e) => setBlock(e.target.value)}
+            className={inputCls}
+          >
+            <option value="" disabled>
+              Choose a block
+            </option>
+            {BLOCKS.map((b) => (
+              <option key={b}>{b}</option>
+            ))}
           </select>
         </Field>
         <Field label="Deadline (optional)" htmlFor="deadline">
-          <input id="deadline" type="datetime-local" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={cn(inputCls, "[color-scheme:dark]")} />
+          <input
+            id="deadline"
+            type="datetime-local"
+            value={deadline}
+            onChange={(e) => setDeadline(e.target.value)}
+            className={cn(inputCls, "[color-scheme:dark]")}
+          />
         </Field>
         <label className="flex items-start gap-3 text-sm">
-          <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[var(--primary)]" />
+          <input
+            type="checkbox"
+            checked={ack}
+            onChange={(e) => setAck(e.target.checked)}
+            className="mt-0.5 size-5 shrink-0 accent-[var(--primary)]"
+          />
           I understand PeerPulse is not an emergency service.
         </label>
         <Btn type="submit" className="w-full py-3.5" disabled={!valid || create.isPending}>

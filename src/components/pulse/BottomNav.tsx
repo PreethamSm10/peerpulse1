@@ -25,10 +25,17 @@ export function BottomNav() {
   const { pathname } = useLocation();
   if (!me) return null;
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-10 z-40 mx-auto w-full max-w-[480px] border-t border-border bg-background/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-10 z-40 mx-auto w-full max-w-[480px] border-t border-border bg-background/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl"
+    >
       <ul className="flex items-center justify-around">
         {TABS[me.role].map(({ to, label, Icon }) => {
-          const active = pathname === to || (pathname.startsWith("/requests/") && to === (me.role === "requester" ? "/my" : me.role === "volunteer" ? "/feed" : "/admin"));
+          const active =
+            pathname === to ||
+            (pathname.startsWith("/requests/") &&
+              to ===
+                (me.role === "requester" ? "/my" : me.role === "volunteer" ? "/feed" : "/admin"));
           return (
             <li key={to}>
               <Link
@@ -37,7 +44,9 @@ export function BottomNav() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2 rounded-full px-4 py-2.5 transition-all duration-200 active:scale-95",
-                  active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                  active
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Icon size={20} />

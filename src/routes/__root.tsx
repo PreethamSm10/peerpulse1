@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PeerPulse" },
-      { name: "description", content: "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens." },
+      {
+        name: "description",
+        content:
+          "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "PeerPulse" },
-      { property: "og:description", content: "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens." },
+      {
+        property: "og:description",
+        content:
+          "Campus help requests, matched with student volunteers. Help When It Matters. Prepared Before It Happens.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -117,7 +125,12 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Applies the saved light/dark choice before paint. */}
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('pp-theme')==='light')document.documentElement.classList.add('light')}catch(e){}" }} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('pp-theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
+          }}
+        />
         <HeadContent />
       </head>
       <body>

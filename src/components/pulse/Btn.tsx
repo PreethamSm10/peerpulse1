@@ -8,7 +8,11 @@ const variants = {
   teal: "bg-teal text-on-light hover:brightness-110",
 } as const;
 
-export function Btn({ variant = "primary", className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants }) {
+export function Btn({
+  variant = "primary",
+  className,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants }) {
   return (
     <button
       {...props}

@@ -40,3 +40,5 @@ use the editor.
 - Legacy public.profiles / join_mission from HeroPulse are unused and left in place.
 - Sample identity display aliases are applied at the snapshot boundary, keyed by exact seeded UUIDs, so real account names and stored records remain unchanged.
 - Completion presentation lives on the existing request detail page and reads its persisted confirmation state; it never grants contributions or changes request actions.
+- DevOps: .github/workflows/ci.yml gates every push (lint, typecheck, tests, build, container health check); keep `bun run ci` green before committing. The Dockerfile builds with NITRO_PRESET=node-server because containers run plain Node, while the hosted app keeps the default edge target, so never set a nitro preset in vite.config.ts.
+- /api/public/health is the liveness probe used by Docker and CI; it must stay free of private data and database reads.

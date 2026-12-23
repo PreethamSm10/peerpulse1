@@ -11,8 +11,13 @@ const statusTone: Record<Status, string> = {
   escalated: "bg-destructive/15 text-destructive",
 };
 const statusLabel: Record<Status, string> = {
-  open: "Open", matched: "Matched", in_progress: "In Progress", completed: "Completed",
-  cancelled: "Cancelled", expired: "Expired", escalated: "Escalated",
+  open: "Open",
+  matched: "Matched",
+  in_progress: "In Progress",
+  completed: "Completed",
+  cancelled: "Cancelled",
+  expired: "Expired",
+  escalated: "Escalated",
 };
 
 const pill = "inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold";
@@ -22,7 +27,15 @@ export function StatusBadge({ status }: { status: Status }) {
 }
 
 export function PriorityBadge({ priority }: { priority: Priority }) {
-  const tone = priority === "critical" ? "bg-destructive text-on-light" : priority === "high" ? "bg-highlight/15 text-highlight" : "bg-secondary text-muted-foreground";
-  return <span className={cn(pill, tone)}>{priority === "critical" ? "Critical" : priority === "high" ? "High" : "Normal"}</span>;
+  const tone =
+    priority === "critical"
+      ? "bg-destructive text-on-light"
+      : priority === "high"
+        ? "bg-highlight/15 text-highlight"
+        : "bg-secondary text-muted-foreground";
+  return (
+    <span className={cn(pill, tone)}>
+      {priority === "critical" ? "Critical" : priority === "high" ? "High" : "Normal"}
+    </span>
+  );
 }
-

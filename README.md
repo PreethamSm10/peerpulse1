@@ -1,37 +1,53 @@
-# Welcome to your Lovable project
+# PeerPulse
 
-This project was built with [Lovable](https://lovable.dev).
+**From Need to Help, Just One Pulse Away.**
 
-## Build with Lovable
+PeerPulse is a campus assistance web app. Students post requests for help, volunteers claim and complete them, both sides chat privately, and admins see campus-wide demand. Contributions count only after the requester confirms the help was received.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Live app: https://peerpulse1.lovable.app
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Tech stack
 
-## Development
+| Layer | Technology |
+| --- | --- |
+| Frontend and server | TanStack Start, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Lovable Cloud (Postgres database, sign-in, row-level security) |
+| Tests | Vitest, Testing Library |
+| Quality gates | ESLint, Prettier, TypeScript strict mode |
+| CI/CD | GitHub Actions |
+| Containers | Docker (multi-stage), Docker Compose |
+| Hosting | Edge deployment through Lovable, plus a portable container image |
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Quick start
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev          # http://localhost:8080
 ```
 
-## Built with
+## Quality checks
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+bun run lint         # code style and static analysis
+bun run typecheck    # strict TypeScript
+bun run test         # unit tests for the business rules
+bun run ci           # all three, the same gates the pipeline runs
+```
 
-## Demo data and limitations
+## Run in a container
 
-- **Demo identities.** Every person, request and statistic is demo data. "Demo Student", "Demo Volunteer A/B/C" and "Demo Coordinator" are not verified users.
-- **No real authentication.** Roles are picked on the landing page and switched from the header. The database checks each action's rules, but trusts the chosen demo identity.
-- **No official affiliation.** PeerPulse is a hackathon prototype and is not affiliated with any college.
-- **Sample emergency numbers.** The campus contacts shown on critical requests are placeholders labelled "demo". PeerPulse is not an emergency service.
-- **For a real campus pilot** you would need institutional login, approved and vetted volunteers, emergency contacts approved by the campus, and a data retention policy.
+```sh
+docker compose up --build     # http://localhost:3000
+curl http://localhost:3000/api/public/health
+```
+
+## DevOps
+
+The pipeline, container design, security model, monitoring and a step-by-step presentation script are documented in [DEVOPS.md](./DEVOPS.md).
+
+## Limitations
+
+- PeerPulse is a student project and is not affiliated with any college.
+- PeerPulse is not an emergency service. Critical requests are routed to campus support, not to volunteers.
+- Campus emergency contacts have not been added yet.
+- A real campus rollout would need institutional login, vetted volunteers and a data retention policy.

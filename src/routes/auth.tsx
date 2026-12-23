@@ -33,24 +33,35 @@ function AuthPage() {
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => { if (data.session) void navigate({ to: "/welcome" }); });
-    const { data } = supabase.auth.onAuthStateChange((e) => { if (e === "SIGNED_IN") void navigate({ to: "/welcome" }); });
+    void supabase.auth.getSession().then(({ data }) => {
+      if (data.session) void navigate({ to: "/welcome" });
+    });
+    const { data } = supabase.auth.onAuthStateChange((e) => {
+      if (e === "SIGNED_IN") void navigate({ to: "/welcome" });
+    });
     return () => data.subscription.unsubscribe();
   }, [navigate]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
-    const res = mode === "signin"
-      ? await supabase.auth.signInWithPassword({ email: email.trim(), password })
-      : await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: window.location.origin + "/auth" } });
+    const res =
+      mode === "signin"
+        ? await supabase.auth.signInWithPassword({ email: email.trim(), password })
+        : await supabase.auth.signUp({
+            email: email.trim(),
+            password,
+            options: { emailRedirectTo: window.location.origin + "/auth" },
+          });
     setBusy(false);
     if (res.error) return void toast.error(res.error.message);
     if (mode === "signup" && !res.data.session) setSent(true);
   }
 
   async function social(p: "google" | "lovable") {
-    const r = await lovable.auth.signInWithOAuth(p, { redirect_uri: window.location.origin + "/auth" });
+    const r = await lovable.auth.signInWithOAuth(p, {
+      redirect_uri: window.location.origin + "/auth",
+    });
     if (r.error) toast.error("Sign-in did not finish. Please try again.");
   }
 
@@ -58,25 +69,80 @@ function AuthPage() {
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto w-full max-w-[420px] px-6 pb-12 pt-10">
-        <div className="flex justify-end"><ThemeToggle /></div>
-        <h1 className="mt-4 font-display text-3xl font-bold">{mode === "signin" ? "Welcome " : "Join "}<span className="text-primary">{mode === "signin" ? "back" : "PeerPulse"}</span></h1>
+        <div className="flex justify-end">
+          <ThemeToggle />
+        </div>
+        <h1 className="mt-4 font-display text-3xl font-bold">
+          {mode === "signin" ? "Welcome " : "Join "}
+          <span className="text-primary">{mode === "signin" ? "back" : "PeerPulse"}</span>
+        </h1>
         <p className="mt-2 text-sm text-muted-foreground">Each student has their own account.</p>
         {sent ? (
-          <p className="mt-6 rounded-2xl border border-border bg-card p-4 text-sm">Check your email and open the confirmation link, then come back to sign in.</p>
+          <p className="mt-6 rounded-2xl border border-border bg-card p-4 text-sm">
+            Check your email and open the confirmation link, then come back to sign in.
+          </p>
         ) : (
           <>
             <div className="mt-6 space-y-3">
-              <Btn type="button" className={`w-full ${google}`} onClick={() => void social("google")}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: GOOGLE_G }} className="inline-flex" />Continue with Google</Btn>
-              <Btn type="button" variant="secondary" className="w-full" onClick={() => void social("lovable")}><LovableMark className="size-[18px]" />Continue with Lovable</Btn>
+              <Btn
+                type="button"
+                className={`w-full ${google}`}
+                onClick={() => void social("google")}
+              >
+                <span
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{ __html: GOOGLE_G }}
+                  className="inline-flex"
+                />
+                Continue with Google
+              </Btn>
+              <Btn
+                type="button"
+                variant="secondary"
+                className="w-full"
+                onClick={() => void social("lovable")}
+              >
+                <LovableMark className="size-[18px]" />
+                Continue with Lovable
+              </Btn>
             </div>
             <div className="my-5 text-center text-xs text-muted-foreground">or use email</div>
             <form onSubmit={submit} className="space-y-4">
-              <Field label="Email" htmlFor="email"><input id="email" type="email" required autoComplete="email" className={inputCls} value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-              <Field label="Password" htmlFor="password"><input id="password" type="password" required minLength={6} autoComplete={mode === "signin" ? "current-password" : "new-password"} className={inputCls} value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
-              <Btn type="submit" className="w-full" disabled={busy}>{mode === "signin" ? "Sign in" : "Create account"}</Btn>
+              <Field label="Email" htmlFor="email">
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  className={inputCls}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </Field>
+              <Field label="Password" htmlFor="password">
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete={mode === "signin" ? "current-password" : "new-password"}
+                  className={inputCls}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </Field>
+              <Btn type="submit" className="w-full" disabled={busy}>
+                {mode === "signin" ? "Sign in" : "Create account"}
+              </Btn>
             </form>
-            <button type="button" className="mt-4 w-full text-center text-sm font-semibold text-primary hover:underline" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
-              {mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in"}
+            <button
+              type="button"
+              className="mt-4 w-full text-center text-sm font-semibold text-primary hover:underline"
+              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+            >
+              {mode === "signin"
+                ? "New here? Create an account"
+                : "Already have an account? Sign in"}
             </button>
           </>
         )}

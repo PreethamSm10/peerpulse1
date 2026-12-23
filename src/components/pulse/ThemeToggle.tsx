@@ -9,10 +9,21 @@ export function ThemeToggle() {
     const next = !light;
     setLight(next);
     document.documentElement.classList.toggle("light", next);
-    try { localStorage.setItem("pp-theme", next ? "light" : "dark"); } catch { /* ignore */ }
+    try {
+      localStorage.setItem("pp-theme", next ? "light" : "dark");
+    } catch {
+      /* ignore */
+    }
   };
   return (
-    <Btn variant="secondary" type="button" onClick={toggle} title={light ? "Switch to dark mode" : "Switch to light mode"} aria-label={light ? "Switch to dark mode" : "Switch to light mode"} className="size-10 shrink-0 p-0">
+    <Btn
+      variant="secondary"
+      type="button"
+      onClick={toggle}
+      title={light ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      className="size-10 shrink-0 p-0"
+    >
       {light ? <Moon size={18} /> : <Sun size={18} />}
     </Btn>
   );
