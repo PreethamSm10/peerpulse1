@@ -2,7 +2,7 @@
 # PeerPulse container image: multi-stage build, small non-root runtime.
 
 # ---- Stage 1: install dependencies (cached while the lockfile is unchanged) ----
-FROM node:24-bookworm-slim AS deps
+FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 RUN npm install -g bun@1.4.5
 COPY package.json bun.lock bunfig.toml ./
@@ -17,7 +17,7 @@ ENV NITRO_PRESET=node-server
 RUN bun run build
 
 # ---- Stage 3: runtime (only the built output, no source, no dev dependencies) ----
-FROM node:24-bookworm-slim AS runtime
+FROM node:26-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=3000
